@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matheus Lemes Guedes — Desenvolvedor C# &amp; Full Stack</title>
+    <meta
+      name="description"
+      content="Portfólio pessoal de Matheus Lemes Guedes — Desenvolvedor Full Stack com experiência em C# (.NET), Vue.js, TypeScript, SQL Server, sistemas de SST e automação QA."
+    />
+    <meta name="author" content="Matheus Lemes Guedes" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Matheus Lemes Guedes — Desenvolvedor C# &amp; Full Stack" />
+    <meta
+      property="og:description"
+      content="Portfólio de Matheus Lemes Guedes: Full Stack C#/.NET, Vue.js, TypeScript, SQL Server, sistemas de SST e QA."
+    />
+    <meta property="og:url" content="https://matheuslemesg.github.io/MeuPortifolio/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme')
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          var theme = saved === 'light' || saved === 'dark' ? saved : prefersDark ? 'dark' : 'light'
+          document.documentElement.setAttribute('data-theme', theme)
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark')
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

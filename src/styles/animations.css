@@ -1,0 +1,86 @@
+/* Skill list transition group */
+.skill-grid-enter-active {
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.skill-grid-leave-active {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 100ms var(--ease-out);
+}
+
+.skill-grid-enter-from,
+.skill-grid-leave-to {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+
+.skill-grid-move {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/* Modal transition */
+.modal-fade-enter-active,
+.modal-fade-leave-active {
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.modal-fade-enter-active .modal-dialog,
+.modal-fade-leave-active .modal-dialog {
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out);
+}
+
+.modal-fade-enter-from,
+.modal-fade-leave-to {
+  opacity: 0;
+}
+
+.modal-fade-enter-from .modal-dialog,
+.modal-fade-leave-to .modal-dialog {
+  opacity: 0;
+  transform: translateY(16px) scale(0.97);
+}
+
+/* Timeline detail panel transition */
+.panel-switch-enter-active,
+.panel-switch-leave-active {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+.panel-switch-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.panel-switch-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Mobile drawer transition */
+.drawer-slide-enter-active,
+.drawer-slide-leave-active {
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.drawer-slide-enter-active .mobile-drawer__panel,
+.drawer-slide-leave-active .mobile-drawer__panel {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.drawer-slide-enter-from,
+.drawer-slide-leave-to {
+  opacity: 0;
+}
+
+.drawer-slide-enter-from .mobile-drawer__panel,
+.drawer-slide-leave-to .mobile-drawer__panel {
+  transform: translateX(100%);
+}
