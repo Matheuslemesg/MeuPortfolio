@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { profileData } from '@/data/profile'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
@@ -12,6 +12,33 @@ const form = reactive({
   name: '',
   subject: '',
   message: '',
+})
+
+const composedPayload = computed(() => {
+  const name = form.name.trim()
+  const subjectText = form.subject.trim() || `Contato via Portfólio — ${name || 'Visitante'}`
+  const bodyText = [
+    'Olá Matheus,',
+    '',
+    form.message.trim(),
+    '',
+    name ? `Enviado por: ${name}` : '',
+  ]
+    .filter((line, idx, arr) => !(idx === arr.length - 1 && line === ''))
+    .join('\n')
+
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    profileData.email,
+  )}&su=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`
+
+  const mailtoUrl = `mailto:${profileData.email}?subject=${encodeURIComponent(
+    subjectText,
+  )}&body=${encodeURIComponent(bodyText)}`
+
+  const whatsappText = `Olá Matheus! Meu nome é ${name || 'Visitante'}.\n\nAssunto: ${subjectText}\n\n${form.message.trim()}`
+  const whatsappUrl = `${profileData.whatsappHref}?text=${encodeURIComponent(whatsappText)}`
+
+  return { gmailUrl, mailtoUrl, whatsappUrl }
 })
 
 async function copyEmail(): Promise<void> {
@@ -37,20 +64,8 @@ async function copyEmail(): Promise<void> {
 }
 
 function handleSubmit(): void {
-  const subjectText = form.subject.trim() || `Contato via Portfólio — ${form.name.trim()}`
-  const bodyLines = [
-    `Olá Matheus,`,
-    '',
-    form.message.trim(),
-    '',
-    `Enviado por: ${form.name.trim()}`,
-  ]
-  const mailtoUrl = `mailto:${profileData.email}?subject=${encodeURIComponent(
-    subjectText,
-  )}&body=${encodeURIComponent(bodyLines.join('\n'))}`
-
   formSubmitted.value = true
-  window.location.href = mailtoUrl
+  window.open(composedPayload.value.gmailUrl, '_blank', 'noopener,noreferrer')
 }
 </script>
 
@@ -148,7 +163,7 @@ function handleSubmit(): void {
         <form class="contact__form surface-card" @submit.prevent="handleSubmit">
           <h3 class="contact__form-title">Enviar mensagem rápida</h3>
           <p class="contact__form-hint">
-            Preencha os campos abaixo para abrir seu cliente de e-mail com a mensagem pronta.
+            Preencha os campos abaixo para abrir seu e-mail com a mensagem pronta.
           </p>
 
           <div class="form-field">
@@ -191,11 +206,37 @@ function handleSubmit(): void {
           <div class="contact__form-footer">
             <BaseButton type="submit" variant="primary" size="md">
               <BaseIcon name="send" :size="16" />
-              <span>Abrir e-mail pronto</span>
+              <span>Abrir no Gmail</span>
             </BaseButton>
-            <p v-if="formSubmitted" class="contact__feedback mono" role="status">
-              Cliente de e-mail acionado para {{ profileData.email }}.
+            <BaseButton
+              :href="composedPayload.whatsappUrl"
+              external
+              variant="secondary"
+              size="md"
+            >
+              <span>Enviar no WhatsApp</span>
+              <BaseIcon name="arrow-up-right" :size="15" />
+            </BaseButton>
+          </div>
+
+          <div v-if="formSubmitted" class="contact__feedback" role="status">
+            <p class="contact__feedback-text mono">
+              Mensagem pronta para {{ profileData.email }}.
             </p>
+            <div class="contact__feedback-links">
+              <a
+                :href="composedPayload.gmailUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact__fallback-link"
+              >
+                Abrir no Gmail
+              </a>
+              <span aria-hidden="true">•</span>
+              <a :href="composedPayload.mailtoUrl" class="contact__fallback-link">
+                Usar app padrão de e-mail
+              </a>
+            </div>
           </div>
         </form>
       </div>
@@ -357,7 +398,37 @@ a.channel-card__value:hover {
 }
 
 .contact__feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--accent-primary-soft);
+  border: 1px solid var(--accent-primary-border);
+}
+
+.contact__feedback-text {
   font-size: var(--text-xs);
+  color: var(--accent-primary);
+}
+
+.contact__feedback-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.contact__fallback-link {
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.contact__fallback-link:hover {
   color: var(--accent-primary);
 }
 </style>
